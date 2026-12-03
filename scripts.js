@@ -147,14 +147,14 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('Formspree Server Error:', errorData);
         if (status) {
           status.style.color = '#ef4444';
-          status.innerHTML = 'Something went wrong. Email us directly: <a href="mailto:rfq@appliedintegrationsystems.com" style="color: #38bdf8;">rfq@appliedintegrationsystems.com</a>';
+          status.innerHTML = 'Something went wrong. Email us directly: <a href="mailto:aistechhq@gmail.com" style="color: #38bdf8;">aistechhq@gmail.com</a>';
         }
       }
     } catch (err) {
       console.error('Network Error:', err);
       if (status) {
         status.style.color = '#ef4444';
-        status.innerHTML = 'Network error. Email us directly: <a href="mailto:rfq@appliedintegrationsystems.com" style="color: #38bdf8;">rfq@appliedintegrationsystems.com</a>';
+        status.innerHTML = 'Network error. Email us directly: <a href="mailto:aistechhq@gmail.com" style="color: #38bdf8;">aistechhq@gmail.com</a>';
       }
     } finally {
       if (submitBtn) {
