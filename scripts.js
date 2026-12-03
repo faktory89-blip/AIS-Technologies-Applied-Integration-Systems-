@@ -1,5 +1,5 @@
 /**
- * AIS Technologies - UEOC Platform Logic
+ * AIS Technologies - site logic (UEOC module, Forge demo, nav, form)
  */
 
 // 1. Lightbox Open / Close Logic
@@ -117,12 +117,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerText = 'TRANSMITTING INQUIRY...';
+      submitBtn.innerText = 'Sending…';
     }
 
     if (status) {
       status.style.color = '#38bdf8';
-      status.innerText = 'Routing telemetry to procurement queue...';
+      status.innerText = 'Sending your inquiry…';
     }
 
     const formData = new FormData(form);
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (response.ok) {
         if (status) {
           status.style.color = '#34d399';
-          status.innerHTML = '✓ TRANSMISSION CONFIRMED // Inquiry logged. Engineering team will respond via provided channel.';
+          status.innerHTML = '✓ Thanks — your inquiry was sent. We\'ll reply by email.';
         }
         form.reset();
       } else {
@@ -147,19 +147,19 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('Formspree Server Error:', errorData);
         if (status) {
           status.style.color = '#ef4444';
-          status.innerHTML = 'Transmission failed. Direct inquiries: <a href="mailto:rfq@appliedintegrationsystems.com" style="color: #38bdf8;">rfq@appliedintegrationsystems.com</a>';
+          status.innerHTML = 'Something went wrong. Email us directly: <a href="mailto:rfq@appliedintegrationsystems.com" style="color: #38bdf8;">rfq@appliedintegrationsystems.com</a>';
         }
       }
     } catch (err) {
       console.error('Network Error:', err);
       if (status) {
         status.style.color = '#ef4444';
-        status.innerHTML = 'Network route offline. Transmit directly to: <a href="mailto:rfq@appliedintegrationsystems.com" style="color: #38bdf8;">rfq@appliedintegrationsystems.com</a>';
+        status.innerHTML = 'Network error. Email us directly: <a href="mailto:rfq@appliedintegrationsystems.com" style="color: #38bdf8;">rfq@appliedintegrationsystems.com</a>';
       }
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Transmit Secure Inquiry';
+        submitBtn.innerText = 'Send inquiry';
       }
     }
   });
@@ -275,4 +275,144 @@ document.addEventListener('DOMContentLoaded', function() {
       initialPinchDist = 0;
     });
   });
+})();
+
+// === MOBILE NAV ===
+window.toggleNav = function(btn) {
+  var links = document.getElementById('nav-links');
+  var open = links.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+};
+document.addEventListener('click', function(e) {
+  if (e.target.closest && e.target.closest('#nav-links a')) {
+    var links = document.getElementById('nav-links');
+    var btn = document.querySelector('.nav-toggle');
+    if (links) links.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// === REVEAL ON SCROLL ===
+document.addEventListener('DOMContentLoaded', function() {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(el) { io.observe(el); });
+});
+
+// === FORGE STEP-SEQUENCER DEMO (Web Audio, synthesized drums) ===
+(function initForgeDemo() {
+  var ROWS = [
+    { name: 'KICK',  steps: [0, 3, 8, 10] },
+    { name: 'SNARE', steps: [4, 12] },
+    { name: 'HAT',   steps: [0, 2, 4, 6, 7, 8, 10, 12, 14, 15] },
+    { name: '808',   steps: [0, 6, 11] }
+  ];
+  var BPM = 140, step = 0, timer = null, ctx = null, pads = [];
+
+  function build() {
+    var grid = document.getElementById('forge-grid');
+    if (!grid) return;
+    ROWS.forEach(function(row, r) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'forge-row';
+      var label = document.createElement('span');
+      label.className = 'forge-row-label';
+      label.textContent = row.name;
+      rowEl.appendChild(label);
+      pads[r] = [];
+      for (var i = 0; i < 16; i++) {
+        var pad = document.createElement('button');
+        pad.type = 'button';
+        pad.className = 'pad row-' + r + (row.steps.indexOf(i) > -1 ? ' on' : '');
+        pad.setAttribute('aria-label', row.name + ' step ' + (i + 1));
+        pad.addEventListener('click', function() { this.classList.toggle('on'); });
+        rowEl.appendChild(pad);
+        pads[r].push(pad);
+      }
+      grid.appendChild(rowEl);
+    });
+  }
+
+  function noise(dur) {
+    var len = Math.floor(ctx.sampleRate * dur);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    return src;
+  }
+
+  function play(r, t) {
+    var g = ctx.createGain();
+    g.connect(ctx.destination);
+    if (r === 0) { // kick
+      var o = ctx.createOscillator();
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(0.9, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      o.connect(g); o.start(t); o.stop(t + 0.3);
+    } else if (r === 1) { // snare
+      var n = noise(0.2), f = ctx.createBiquadFilter();
+      f.type = 'highpass'; f.frequency.value = 1200;
+      g.gain.setValueAtTime(0.45, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      n.connect(f); f.connect(g); n.start(t); n.stop(t + 0.2);
+    } else if (r === 2) { // hat
+      var h = noise(0.05), hf = ctx.createBiquadFilter();
+      hf.type = 'highpass'; hf.frequency.value = 7000;
+      g.gain.setValueAtTime(0.18, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      h.connect(hf); hf.connect(g); h.start(t); h.stop(t + 0.05);
+    } else { // 808
+      var b = ctx.createOscillator();
+      b.type = 'sine';
+      b.frequency.setValueAtTime(55, t);
+      g.gain.setValueAtTime(0.55, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      b.connect(g); b.start(t); b.stop(t + 0.5);
+    }
+  }
+
+  function tick() {
+    var t = ctx.currentTime + 0.02;
+    pads.forEach(function(row, r) {
+      row.forEach(function(p, i) { p.classList.toggle('cursor', i === step); });
+      if (row[step].classList.contains('on')) play(r, t);
+    });
+    step = (step + 1) % 16;
+  }
+
+  window.toggleForgePlay = function() {
+    var btn = document.getElementById('forge-play');
+    if (timer) {
+      clearInterval(timer); timer = null; step = 0;
+      pads.forEach(function(row) { row.forEach(function(p) { p.classList.remove('cursor'); }); });
+      btn.classList.remove('playing'); btn.innerHTML = '&#9654;';
+      btn.setAttribute('aria-label', 'Play pattern');
+      return;
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = ctx || new AC();
+    if (ctx.state === 'suspended') ctx.resume();
+    tick();
+    timer = setInterval(tick, (60 / BPM / 4) * 1000);
+    btn.classList.add('playing'); btn.innerHTML = '&#9632;';
+    btn.setAttribute('aria-label', 'Stop pattern');
+  };
+
+  document.addEventListener('DOMContentLoaded', build);
 })();
