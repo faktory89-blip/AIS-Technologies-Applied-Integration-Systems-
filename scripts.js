@@ -416,3 +416,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
   document.addEventListener('DOMContentLoaded', build);
 })();
+
+
+// === CTA BUTTONS: preselect the contact topic (e.g. "Try Forge") ===
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest && e.target.closest('[data-topic]');
+  if (!btn) return;
+  var select = document.getElementById('subject');
+  if (!select) return;
+  select.value = btn.getAttribute('data-topic');
+  select.classList.add('flash');
+  setTimeout(function() { select.classList.remove('flash'); }, 1800);
+  var msg = document.getElementById('message');
+  if (msg && !msg.value) msg.placeholder = "Tell us a little about how you make music — DAW you use now, audio interface, what you'd want from Forge…";
+});

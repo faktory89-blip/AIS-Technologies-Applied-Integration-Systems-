@@ -301,6 +301,12 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .tag-row { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tag-row span { font: 500 .75rem var(--font-mono); color: var(--muted); padding: .3rem .65rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
 
+.project-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+.btn-forge { background: var(--amber); color: #1a1205; }
+.btn-forge:hover { box-shadow: 0 10px 40px -10px rgba(245, 158, 11, .7); }
+.cta-note { color: var(--muted); font-size: .88rem; }
+.form-group select.flash { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, .25); }
+
 /* IRIS visual */
 .iris-stage {
   position: relative; border-radius: 22px; border: 1px solid var(--border);
@@ -362,15 +368,6 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .pad.on.row-1 { background: #fb923c; } .pad.on.row-2 { background: #fbbf24; } .pad.on.row-3 { background: #f472b6; }
 .pad.cursor { transform: scale(1.12); outline: 1px solid rgba(255,255,255,.6); }
 .pad:hover { filter: brightness(1.3); }
-
-/* Pipeline */
-.pipeline { margin-top: 3rem; }
-.pipeline-head { margin-bottom: 1rem; }
-.pipeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.pipe-card { padding: 1.5rem; border-radius: var(--radius); border: 1px dashed var(--border-strong); background: transparent; }
-.pipe-card h4 { font-size: 1.2rem; margin: .5rem 0; }
-.pipe-card p { margin: 0; color: var(--muted); font-size: .93rem; }
-.pipe-status { font: 700 .7rem var(--font-mono); color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
 
 /* About */
 .about-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
@@ -461,7 +458,7 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
   .hero { padding: 4.5rem 0 3.5rem; }
   .hero-projects { grid-template-columns: 1fr; margin-top: 3rem; }
   .section { padding: 4.5rem 0; }
-  .schematic-grid, .pipeline-grid, .cap-grid, .stat-grid { grid-template-columns: 1fr; }
+  .schematic-grid, .cap-grid, .stat-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
   .forge-row { grid-template-columns: 44px repeat(16, 1fr); gap: 3px; }
   .ft-label { display: none; }
