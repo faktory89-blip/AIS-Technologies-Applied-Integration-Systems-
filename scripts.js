@@ -9,6 +9,7 @@ window.openLightbox = function(src, title) {
   var titleElem = document.getElementById('lightbox-title');
   if (modal && img) {
     img.src = src;
+    img.alt = title || 'Enlarged diagram';
     if (titleElem) titleElem.textContent = title;
     modal.style.display = 'flex';
   }
