@@ -11,7 +11,13 @@
   <meta property="og:url" content="https://appliedintegrationsystems.com/">
   <meta property="og:title" content="AIS Technologies | Systems Engineering, AI &amp; Audio Software">
   <meta property="og:description" content="Three flagship systems: UEOC tactical edge console, IRIS AI assistant, and the Forge DAW.">
-  <meta property="og:image" content="https://appliedintegrationsystems.com/assets/images/logo.jpg">
+  <meta property="og:image" content="https://appliedintegrationsystems.com/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIS Technologies, Applied Integration Systems logo">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,14 +132,14 @@
               <!-- Schematics -->
               <div id="p-schematics" class="ueoc-panel active">
                 <div class="schematic-grid">
-                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/Hardware Interconnect & Signal Flow.svg', 'Hardware Interconnect & Signal Flow Topology')">
+                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/hardware-interconnect-signal-flow.svg', 'Hardware Interconnect & Signal Flow Topology')">
                     <span class="schematic-label">Hardware interconnect <span class="zoom-tag">Zoom</span></span>
-                    <span class="schematic-preview"><img src="assets/images/Hardware Interconnect & Signal Flow.svg" alt="Hardware interconnect schematic" loading="lazy"></span>
+                    <span class="schematic-preview"><img src="assets/images/hardware-interconnect-signal-flow.svg" alt="UEOC hardware interconnect diagram: SDI video, audio, power and network paths from the core devices to the front-panel bulkhead connectors" loading="lazy" decoding="async"></span>
                     <span class="schematic-foot">SMPTE 12G-SDI routing, line-level audio conversion, and Neutrik patch architecture.</span>
                   </button>
-                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/Software Profile & Network Orchestration.svg', 'Software Profile & Network Orchestration Architecture')">
+                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/software-network-orchestration.svg', 'Software Profile & Network Orchestration Architecture')">
                     <span class="schematic-label">Network orchestration <span class="zoom-tag">Zoom</span></span>
-                    <span class="schematic-preview"><img src="assets/images/Software Profile & Network Orchestration.svg" alt="Network orchestration schematic" loading="lazy"></span>
+                    <span class="schematic-preview"><img src="assets/images/software-network-orchestration.svg" alt="UEOC software and network orchestration diagram: isolated service containers, encrypted mesh links and WebRTC fanout" loading="lazy" decoding="async"></span>
                     <span class="schematic-foot">Isolated container boundaries, encrypted mesh sockets, and low-latency WebRTC fanout.</span>
                   </button>
                 </div>
@@ -144,12 +150,12 @@
                 <div class="schematic-grid">
                   <button type="button" class="schematic-card" onclick="openLightbox('assets/images/ueoc-cop-overview.png', 'UEOC Split-Pane Tactical COP Console')">
                     <span class="schematic-label">Tactical COP overview <span class="zoom-tag">Zoom</span></span>
-                    <span class="schematic-preview"><img src="assets/images/ueoc-cop-overview.png" alt="UEOC split-pane tactical COP console" loading="lazy"></span>
+                    <span class="schematic-preview"><img src="assets/images/ueoc-cop-overview.png" alt="UEOC console side panel showing retransmission tiers, VHF/UHF radio ingest and storage and hardware watchdog readouts" loading="lazy" decoding="async"></span>
                     <span class="schematic-foot">Split-pane WebRTC ingest, offline Leaflet situation map, and live watchdog telemetry.</span>
                   </button>
                   <button type="button" class="schematic-card" onclick="openLightbox('assets/images/ueoc-route-solver.png', 'UEOC Road-Snapped & Offline Vector Route Solver')">
                     <span class="schematic-label">Route &amp; incident solver <span class="zoom-tag">Zoom</span></span>
-                    <span class="schematic-preview"><img src="assets/images/ueoc-route-solver.png" alt="UEOC route solver" loading="lazy"></span>
+                    <span class="schematic-preview"><img src="assets/images/ueoc-route-solver-preview.jpg" alt="UEOC console with a live video feed, an offline terrain map with a plotted route, and the route and ETA panel" loading="lazy" decoding="async"></span>
                     <span class="schematic-foot">Road-snapped and offline vector routing, azimuth bearings, multimodal ETAs, GeoJSON export.</span>
                   </button>
                 </div>
@@ -484,6 +490,6 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=21.0"></script>
+  <script src="scripts.js?v=21.1"></script>
 </body>
 </html>
