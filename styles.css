@@ -472,6 +472,20 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .deploy-steps code { color: var(--cyan); }
 .sub-head { font-size: 1rem; margin: 1.6rem 0 1rem; }
 
+/* ---------- LANTERN ---------- */
+.btn-lantern { background: var(--cyan); color: #04121c; }
+.btn-lantern:hover { box-shadow: 0 10px 40px -10px rgba(56, 189, 248, .7); }
+.lantern-body { padding: 1.5rem; }
+.flow-3 { grid-template-columns: repeat(3, 1fr); }
+.flow-step p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+.lantern-for-title { margin-top: 1.6rem; }
+.lantern-for { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.lantern-for div { padding: 1rem 1.2rem; border-left: 2px solid var(--cyan); background: var(--surface); border-radius: 0 12px 12px 0; }
+.lantern-for strong { display: block; margin-bottom: .25rem; }
+.lantern-for span { color: var(--muted); font-size: .88rem; }
+.lantern-body .project-cta { margin-top: 1.5rem; }
+@media (max-width: 960px) { .flow-3, .lantern-for { grid-template-columns: 1fr; } .lantern-body { padding: 1rem; } }
+
 /* ---------- New project buttons & visuals ---------- */
 .btn-arcflare { background: var(--pink); color: #2a0620; }
 .btn-orbit { background: var(--sun); color: #2a1a00; }
