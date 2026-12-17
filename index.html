@@ -22,20 +22,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34.0">
+  <link rel="stylesheet" href="styles.css?v=35.0">
 </head>
 <body>
 
   <!-- NAV -->
   <header class="site-header" id="top">
     <div class="container nav-layout">
-      <a href="#top" class="brand"><span class="brand-mark">AIS</span> Technologies</a>
+      <a href="#top" class="brand" aria-label="AIS Technologies home"><img src="assets/images/ais-mark.png" alt="AIS" class="brand-logo" width="70" height="24"> <span>Technologies</span></a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleNav(this)">
         <span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links">
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#contact" class="nav-btn">Get in touch</a></li>
       </ul>
@@ -47,7 +47,7 @@
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="container hero-inner">
+      <div class="container hero-inner hero-centered">
         <span class="eyebrow"><span class="pulse-dot"></span> Applied Integration Systems</span>
         <h1 class="hero-title">Systems that work<br><span class="grad-text">where it matters.</span></h1>
         <p class="hero-desc">
@@ -412,6 +412,7 @@
           <p>
             We bring the same discipline to everything we build: resilient, self-hosted systems that keep working in austere conditions and never depend on fragile public infrastructure, whether that's a field video console, an AI assistant, or a recording studio.
           </p>
+          <a href="about.html" class="text-link">Meet the founder &amp; the company &rarr;</a>
         </div>
         <div class="stat-grid reveal">
           <div class="stat"><span class="stat-num">6</span><span class="stat-label">Active projects</span></div>
@@ -536,13 +537,14 @@
   <footer class="site-footer">
     <div class="container footer-layout">
       <div>
-        <a href="#top" class="brand"><span class="brand-mark">AIS</span> Technologies</a>
+        <a href="#top" class="brand" aria-label="AIS Technologies home"><img src="assets/images/ais-mark.png" alt="AIS" class="brand-logo" width="70" height="24"> <span>Technologies</span></a>
         <div class="footer-sub">Applied Integration Systems · Morganton, NC</div>
       </div>
       <div class="footer-links">
         <a href="#lantern-project">LANTERN</a>
         <a href="#iris-project">IRIS</a>
         <a href="#forge-project">Forge</a>
+        <a href="about.html">About</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#contact">Contact</a>
       </div>
