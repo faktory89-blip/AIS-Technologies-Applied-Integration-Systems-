@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AIS Technologies | Systems Engineering, AI &amp; Audio Software</title>
-  <meta name="description" content="AIS Technologies builds tactical edge video platforms, AI assistants, and creative audio software — UEOC, IRIS, and Forge.">
+  <meta name="description" content="AIS Technologies builds tactical edge video platforms, AI assistants, creative software, games and apps: UEOC, IRIS, Forge, Arcflare, Little Orbit and TrailMetrics.">
   <meta name="theme-color" content="#05070d">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://appliedintegrationsystems.com/">
   <meta property="og:title" content="AIS Technologies | Systems Engineering, AI &amp; Audio Software">
-  <meta property="og:description" content="Three flagship systems: UEOC tactical edge console, IRIS AI assistant, and the Forge DAW.">
+  <meta property="og:description" content="UEOC tactical edge console, IRIS AI assistant, Forge DAW, Arcflare live visuals, the Little Orbit game and the TrailMetrics outdoor app.">
   <meta property="og:image" content="https://appliedintegrationsystems.com/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=32.0">
+  <link rel="stylesheet" href="styles.css?v=33.0">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
         <span class="eyebrow"><span class="pulse-dot"></span> Applied Integration Systems</span>
         <h1 class="hero-title">Systems that work<br><span class="grad-text">where it matters.</span></h1>
         <p class="hero-desc">
-          From air-gapped tactical video consoles to a voice assistant that runs on its own servers and a music studio in the browser, we design, build, and run the whole stack: hardware, networking, and software.
+          From air-gapped tactical video consoles and a self-hosted voice assistant to a music studio, live show visuals, a space game and a trail safety app, we design, build, and run the whole stack: hardware, networking, and software.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">Explore the work</a>
@@ -75,6 +75,21 @@
             <span class="hp-name">Forge</span>
             <span class="hp-desc">Beat-making &amp; recording DAW</span>
           </a>
+          <a href="#arcflare-project" class="hp-card hp-arcflare reveal">
+            <span class="hp-num">04</span>
+            <span class="hp-name">Arcflare</span>
+            <span class="hp-desc">Live visuals that react to sound</span>
+          </a>
+          <a href="#orbit-project" class="hp-card hp-orbit reveal">
+            <span class="hp-num">05</span>
+            <span class="hp-name">Little Orbit</span>
+            <span class="hp-desc">Cozy space exploration game</span>
+          </a>
+          <a href="#trail-project" class="hp-card hp-trail reveal">
+            <span class="hp-num">06</span>
+            <span class="hp-name">TrailMetrics</span>
+            <span class="hp-desc">Offline hiking &amp; safety app</span>
+          </a>
         </div>
       </div>
     </section>
@@ -84,8 +99,8 @@
       <div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow">Flagship Projects</span>
-          <h2>Three systems, one engineering standard.</h2>
-          <p>Each one is designed end to end, self-hosted, and running on our own infrastructure.</p>
+          <h2>Six projects, one engineering standard.</h2>
+          <p>From field hardware to games, each one is designed and built end to end in-house.</p>
         </div>
 
         <!-- ============ PROJECT 01: UEOC ============ -->
@@ -114,64 +129,101 @@
           <div class="module">
             <div class="module-bar">
               <div>
-                <span class="module-title">System modules &amp; deliverables</span>
-                <span class="module-sub">Open schematics, the protocol matrix, the drone HUD, or the field run-sheet.</span>
+                <span class="module-title">How UEOC works</span>
+                <span class="module-sub">One node takes every feed in, keeps it, and serves it to the operator in under a second.</span>
               </div>
               <span class="node-tag">UEOC-NODE-01 · <strong class="text-green">ONLINE</strong></span>
             </div>
 
             <div class="ueoc-tab-bar" role="tablist">
-              <button type="button" onclick="openUeocTab(event, 'p-schematics')" class="ueoc-tab-btn active">Schematics</button>
-              <button type="button" onclick="openUeocTab(event, 'p-cop')" class="ueoc-tab-btn">Live COP Console</button>
-              <button type="button" onclick="openUeocTab(event, 'p-video')" class="ueoc-tab-btn">Protocol Matrix</button>
-              <button type="button" onclick="openUeocTab(event, 'p-drone')" class="ueoc-tab-btn">Aerial HUD</button>
-              <button type="button" onclick="openUeocTab(event, 'p-field')" class="ueoc-tab-btn">Field Run-Sheet</button>
+              <button type="button" onclick="openUeocTab(event, 'p-flow')" class="ueoc-tab-btn active">Signal flow</button>
+              <button type="button" onclick="openUeocTab(event, 'p-screens')" class="ueoc-tab-btn">Screens &amp; diagrams</button>
+              <button type="button" onclick="openUeocTab(event, 'p-specs')" class="ueoc-tab-btn">Protocols &amp; storage</button>
             </div>
 
             <div class="ueoc-panel-deck">
-              <!-- Schematics -->
-              <div id="p-schematics" class="ueoc-panel active">
-                <div class="schematic-grid">
-                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/hardware-interconnect-signal-flow.svg', 'Hardware Interconnect & Signal Flow Topology')">
-                    <span class="schematic-label">Hardware interconnect <span class="zoom-tag">Zoom</span></span>
-                    <span class="schematic-preview"><img src="assets/images/hardware-interconnect-signal-flow.svg" alt="UEOC hardware interconnect diagram: SDI video, audio, power and network paths from the core devices to the front-panel bulkhead connectors" loading="lazy" decoding="async"></span>
-                    <span class="schematic-foot">SMPTE 12G-SDI routing, line-level audio conversion, and Neutrik patch architecture.</span>
-                  </button>
-                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/software-network-orchestration.svg', 'Software Profile & Network Orchestration Architecture')">
-                    <span class="schematic-label">Network orchestration <span class="zoom-tag">Zoom</span></span>
-                    <span class="schematic-preview"><img src="assets/images/software-network-orchestration.svg" alt="UEOC software and network orchestration diagram: isolated service containers, encrypted mesh links and WebRTC fanout" loading="lazy" decoding="async"></span>
-                    <span class="schematic-foot">Isolated container boundaries, encrypted mesh sockets, and low-latency WebRTC fanout.</span>
-                  </button>
+              <!-- Signal flow: ingest -> node -> distribute -> operate, plus the field deployment steps -->
+              <div id="p-flow" class="ueoc-panel active">
+                <ol class="flow">
+                  <li class="flow-step">
+                    <span class="flow-num">01 · Ingest</span>
+                    <strong>Every source, one box</strong>
+                    <ul>
+                      <li>Drone uplink <code>RTMP</code></li>
+                      <li>IP cameras <code>RTSP</code></li>
+                      <li>Baseband video <code>12G-SDI</code></li>
+                      <li>Radio / MANET <code>SRT</code></li>
+                    </ul>
+                  </li>
+                  <li class="flow-step">
+                    <span class="flow-num">02 · Node</span>
+                    <strong>Route &amp; record</strong>
+                    <ul>
+                      <li>Zero-transcode stream router</li>
+                      <li>NVMe fMP4, 14-day auto-prune</li>
+                      <li>Hardware watchdog + UPS</li>
+                    </ul>
+                  </li>
+                  <li class="flow-step">
+                    <span class="flow-num">03 · Distribute</span>
+                    <strong>Sub-second delivery</strong>
+                    <ul>
+                      <li>WebRTC / WHEP <code>&lt;180 ms</code></li>
+                      <li>WireGuard-encrypted mesh</li>
+                      <li>Starlink / BGAN backhaul</li>
+                    </ul>
+                  </li>
+                  <li class="flow-step">
+                    <span class="flow-num">04 · Operate</span>
+                    <strong>Field operations console</strong>
+                    <ul>
+                      <li>Split-pane live video</li>
+                      <li>Offline situation map</li>
+                      <li>Route solver &amp; ETAs</li>
+                    </ul>
+                  </li>
+                </ol>
+
+                <div class="deploy">
+                  <span class="deploy-title">Field deploy in four steps</span>
+                  <ol class="deploy-steps">
+                    <li>Power the node; mesh handshake lights the status LED.</li>
+                    <li>Point the drone or camera stream at <code>/drone1</code>.</li>
+                    <li>Confirm sub-second video in the console.</li>
+                    <li>Check rolling writes on the storage mount.</li>
+                  </ol>
                 </div>
               </div>
 
-              <!-- COP -->
-              <div id="p-cop" class="ueoc-panel">
+              <!-- All imagery in one place -->
+              <div id="p-screens" class="ueoc-panel">
                 <div class="schematic-grid">
                   <button type="button" class="schematic-card" onclick="openLightbox('assets/images/ueoc-cop-overview.png', 'UEOC Split-Pane Tactical COP Console')">
-                    <span class="schematic-label">Tactical COP overview <span class="zoom-tag">Zoom</span></span>
+                    <span class="schematic-label">Operations console <span class="zoom-tag">Zoom</span></span>
                     <span class="schematic-preview"><img src="assets/images/ueoc-cop-overview.png" alt="UEOC console side panel showing retransmission tiers, VHF/UHF radio ingest and storage and hardware watchdog readouts" loading="lazy" decoding="async"></span>
-                    <span class="schematic-foot">Split-pane WebRTC ingest, offline Leaflet situation map, and live watchdog telemetry.</span>
+                    <span class="schematic-foot">Live video, radio ingest, storage and watchdog telemetry on one screen.</span>
                   </button>
                   <button type="button" class="schematic-card" onclick="openLightbox('assets/images/ueoc-route-solver.png', 'UEOC Road-Snapped & Offline Vector Route Solver')">
-                    <span class="schematic-label">Route &amp; incident solver <span class="zoom-tag">Zoom</span></span>
+                    <span class="schematic-label">Map &amp; route solver <span class="zoom-tag">Zoom</span></span>
                     <span class="schematic-preview"><img src="assets/images/ueoc-route-solver-preview.jpg" alt="UEOC console with a live video feed, an offline terrain map with a plotted route, and the route and ETA panel" loading="lazy" decoding="async"></span>
-                    <span class="schematic-foot">Road-snapped and offline vector routing, azimuth bearings, multimodal ETAs, GeoJSON export.</span>
+                    <span class="schematic-foot">Offline routing, bearings, multimodal ETAs and GeoJSON export.</span>
+                  </button>
+                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/hardware-interconnect-signal-flow.svg', 'Hardware Interconnect & Signal Flow Topology')">
+                    <span class="schematic-label">Hardware wiring <span class="zoom-tag">Zoom</span></span>
+                    <span class="schematic-preview"><img src="assets/images/hardware-interconnect-signal-flow.svg" alt="UEOC hardware interconnect diagram: SDI video, audio, power and network paths from the core devices to the front-panel bulkhead connectors" loading="lazy" decoding="async"></span>
+                    <span class="schematic-foot">12G-SDI routing, audio conversion and Neutrik patch panel.</span>
+                  </button>
+                  <button type="button" class="schematic-card" onclick="openLightbox('assets/images/software-network-orchestration.svg', 'Software Profile & Network Orchestration Architecture')">
+                    <span class="schematic-label">Software &amp; network <span class="zoom-tag">Zoom</span></span>
+                    <span class="schematic-preview"><img src="assets/images/software-network-orchestration.svg" alt="UEOC software and network orchestration diagram: isolated service containers, encrypted mesh links and WebRTC fanout" loading="lazy" decoding="async"></span>
+                    <span class="schematic-foot">Isolated containers, encrypted mesh and WebRTC fanout.</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Protocol matrix -->
-              <div id="p-video" class="ueoc-panel">
-                <div class="panel-row">
-                  <p class="panel-desc">Zero-transcode WebRTC fanout, MANET radio retransmission, and rolling 14-day fMP4 retention.</p>
-                  <div class="toggle-buttons">
-                    <button type="button" onclick="switchSubView('table')" id="sub-btn-table" class="sub-toggle-btn active">Protocol matrix</button>
-                    <button type="button" onclick="switchSubView('calc')" id="sub-btn-calc" class="sub-toggle-btn">Retention calculator</button>
-                  </div>
-                </div>
-
-                <div id="ueoc-sub-table" class="table-wrap">
+              <!-- Protocol matrix + retention calculator together -->
+              <div id="p-specs" class="ueoc-panel">
+                <div class="table-wrap">
                   <table class="ueoc-table">
                     <thead>
                       <tr><th>Service role</th><th>Protocol</th><th>Transport</th><th>Port scope</th><th>Security</th><th class="text-right">Target latency</th></tr>
@@ -187,7 +239,8 @@
                   </table>
                 </div>
 
-                <div id="ueoc-sub-calc" class="calc-box" style="display:none;">
+                <h4 class="sub-head">How much storage do you need?</h4>
+                <div class="calc-box">
                   <div class="calc-inputs">
                     <label>
                       <span class="calc-label-row"><span>Active channels</span><span id="cams-num" class="text-cyan">2 Channels</span></span>
@@ -208,40 +261,6 @@
                     <span class="calc-rate">Est. rate <span id="out-rate-hr">4.05 GB/hr</span></span>
                   </div>
                 </div>
-              </div>
-
-              <!-- Drone HUD -->
-              <div id="p-drone" class="ueoc-panel">
-                <div class="hud">
-                  <div class="hud-bar">
-                    <span><span class="rec-dot"></span><strong>FEED /drone1</strong></span>
-                    <span class="hud-stats">LATENCY <b class="text-green">142ms</b> · RES <b>1080p30</b> · RETENTION <b class="text-cyan">ACTIVE</b></span>
-                  </div>
-                  <div class="hud-screen">
-                    <i class="reticle tl"></i><i class="reticle tr"></i><i class="reticle bl"></i><i class="reticle br"></i>
-                    <div class="hud-center">
-                      <div class="hud-cross">+</div>
-                      <div class="hud-text">TACTICAL DOWNLINK ENGAGED</div>
-                      <div class="hud-sub">WHEP WebRTC session synchronized to field HUD</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="chip-grid">
-                  <div class="metric"><span>Ingest</span><code>rtmp://NODE:1935/drone1</code></div>
-                  <div class="metric"><span>Egress (WHEP)</span><code>http://NODE:8889/drone1</code></div>
-                  <div class="metric"><span>Encoding</span><code>H.264 (GOP 1s) / AAC</code></div>
-                  <div class="metric"><span>Storage</span><code>fMP4 · 14-day auto-prune</code></div>
-                </div>
-              </div>
-
-              <!-- Field run-sheet -->
-              <div id="p-field" class="ueoc-panel">
-                <ol class="runsheet">
-                  <li>Power the node and confirm the mesh handshake on the status LED.</li>
-                  <li>Point the drone controller or field camera RTMP stream to <code>/drone1</code>.</li>
-                  <li>Verify sub-second WebRTC rendering in the HUD console.</li>
-                  <li>Confirm rolling writes on the storage mount.</li>
-                </ol>
               </div>
             </div>
           </div>
@@ -339,6 +358,144 @@
           </div>
         </article>
 
+        <!-- ============ PROJECT 04: ARCFLARE ============ -->
+        <article id="arcflare-project" class="project project-arcflare reveal">
+          <div class="split">
+            <div class="split-copy">
+              <div class="project-meta">
+                <span class="project-index">04</span>
+                <span class="chip chip-arcflare">Live Visuals</span>
+                <span class="chip chip-status"><span class="status-dot dot-arcflare"></span>v1 live</span>
+              </div>
+              <h3 class="project-title">Arcflare <span class="muted">Real-time visuals for live shows</span></h3>
+              <p class="project-lead">
+                A VJ console for concerts, art shows and theatre. Arcflare listens to the room and drives beat-synced visuals on its own, so it works even without a feed from the sound desk. Cue scenes, crossfade, and send a clean output to the screens.
+              </p>
+
+              <ul class="feature-list">
+                <li><strong>Reacts to the room.</strong> Tempo and beat detection from a mic or line input, no console feed required.</li>
+                <li><strong>Preview / program workflow.</strong> Build the next look in preview, then cut, fade, or cut on the next bar.</li>
+                <li><strong>Scene pads.</strong> Tunnels, lasers, particles, spectrum bars and more, with color palettes and live controls.</li>
+                <li><strong>Audio in the mix.</strong> Two decks with a crossfader so music and visuals run from one screen.</li>
+                <li><strong>Show-safe.</strong> Built-in flash limiter and a one-touch bypass to a clean feed.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span>WebGL / Canvas</span><span>Web Audio</span><span>Beat detection</span><span>Runs in the browser</span>
+              </div>
+
+              <div class="project-cta">
+                <a href="https://faktory89-blip.github.io/live-vfx-prototype/" class="btn btn-arcflare" target="_blank" rel="noopener">Open the live prototype &rarr;</a>
+                <span class="cta-note">Works best full-screen on a laptop.</span>
+              </div>
+            </div>
+
+            <div class="split-visual">
+              <button type="button" class="shot-frame" onclick="openLightbox('assets/images/arcflare-console.jpg', 'Arcflare concert-mode console')">
+                <img src="assets/images/arcflare-console.jpg" alt="Arcflare console with preview and live program monitors, a crossfader, a grid of scene pads, and look controls" loading="lazy" decoding="async">
+                <span class="zoom-tag shot-zoom">Zoom</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ PROJECT 05: LITTLE ORBIT ============ -->
+        <article id="orbit-project" class="project project-orbit reveal">
+          <div class="split split-reverse">
+            <div class="split-copy">
+              <div class="project-meta">
+                <span class="project-index">05</span>
+                <span class="chip chip-orbit">Game</span>
+                <span class="chip chip-status"><span class="status-dot dot-orbit"></span>Open playtest</span>
+              </div>
+              <h3 class="project-title">Little Orbit <span class="muted">A cozy journey across the stars</span></h3>
+              <p class="project-lead">
+                A 3D space exploration game you play in the browser. Fly the Wayfarer between planets with NOVA, your ship computer, and Pip, the companion you raise. Upgrade the ship and build a working radio part by part, and learn real electronics along the way.
+              </p>
+
+              <ul class="feature-list">
+                <li><strong>Learn by building.</strong> Power, wiring and components, taught through ship upgrades and radio builds.</li>
+                <li><strong>A companion that grows.</strong> Raise, breed and play as your pet for jobs people can't do.</li>
+                <li><strong>Living worlds.</strong> Weather, day and night, auroras, alien villages and 96 species to discover.</li>
+                <li><strong>Play anywhere.</strong> Phone, tablet or computer, installable as an app, with saves kept on your device.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span>Three.js</span><span>3D / WebGL</span><span>Installable web app</span><span>Touch + keyboard</span>
+              </div>
+
+              <div class="project-cta">
+                <a href="https://faktory89-blip.github.io/little-orbit/" class="btn btn-orbit" target="_blank" rel="noopener">Play it free &rarr;</a>
+                <span class="cta-note">Playtesters welcome: send feedback from the in-game pause menu.</span>
+              </div>
+            </div>
+
+            <div class="split-visual">
+              <button type="button" class="shot-frame" onclick="openLightbox('assets/images/little-orbit-title.jpg', 'Little Orbit title screen')">
+                <img src="assets/images/little-orbit-title.jpg" alt="Little Orbit title screen: an astronaut and a small companion standing in tall grass on an alien planet beside their ship" loading="lazy" decoding="async">
+                <span class="zoom-tag shot-zoom">Zoom</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ PROJECT 06: TRAILMETRICS ============ -->
+        <article id="trail-project" class="project project-trail reveal">
+          <div class="split">
+            <div class="split-copy">
+              <div class="project-meta">
+                <span class="project-index">06</span>
+                <span class="chip chip-trail">Mobile App</span>
+                <span class="chip chip-status"><span class="status-dot dot-trail"></span>Android pre-release</span>
+              </div>
+              <h3 class="project-title">TrailMetrics <span class="muted">Outdoor navigation &amp; safety</span></h3>
+              <p class="project-lead">
+                A hiking and outdoor navigation app built for places without signal. Track any activity, navigate on offline maps, and keep the people at home in the loop with automatic check-ins and SOS.
+              </p>
+
+              <ul class="feature-list">
+                <li><strong>Safety check-ins.</strong> Automatic texts to your contacts, with optional hourly check-ins while you record.</li>
+                <li><strong>SOS.</strong> One tap to alert your contacts with your location.</li>
+                <li><strong>Offline first.</strong> Offline maps, weather and alerts, with turn-by-turn navigation.</li>
+                <li><strong>Multi-activity metrics.</strong> Distance, pace, elevation and time for hikes, runs and rides.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span>Flutter</span><span>Android first</span><span>Offline maps</span><span>SMS check-ins</span>
+              </div>
+
+              <div class="project-cta">
+                <a href="#contact" class="btn btn-trail" data-topic="TrailMetrics Beta">Join the beta &rarr;</a>
+                <span class="cta-note">Coming to Google Play.</span>
+              </div>
+            </div>
+
+            <div class="split-visual">
+              <div class="phone" aria-hidden="true">
+                <div class="phone-screen">
+                  <div class="tm-top"><span class="tm-rec"></span>Recording · Hike</div>
+                  <svg class="tm-map" viewBox="0 0 240 150">
+                    <path d="M0 120 Q40 90 70 104 T140 70 T240 40" class="tm-contour"/>
+                    <path d="M0 140 Q50 115 90 124 T170 92 T240 70" class="tm-contour"/>
+                    <path d="M0 95 Q35 70 80 80 T150 44 T240 18" class="tm-contour"/>
+                    <path d="M22 132 C50 120 60 98 88 96 S120 78 132 64 S168 40 196 34" class="tm-track"/>
+                    <circle cx="22" cy="132" r="5" class="tm-start"/>
+                    <circle cx="196" cy="34" r="6" class="tm-you"/>
+                  </svg>
+                  <div class="tm-stats">
+                    <div><b>4.82</b><span>mi</span></div>
+                    <div><b>1:47</b><span>time</span></div>
+                    <div><b>1,240</b><span>ft gain</span></div>
+                    <div><b>22'</b><span>pace /mi</span></div>
+                  </div>
+                  <div class="tm-check">Next check-in sent in <b>38 min</b></div>
+                  <div class="tm-actions"><span class="tm-btn">Check in</span><span class="tm-btn tm-sos">SOS</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -356,7 +513,7 @@
           </p>
         </div>
         <div class="stat-grid reveal">
-          <div class="stat"><span class="stat-num">3</span><span class="stat-label">Flagship platforms</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Active projects</span></div>
           <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Self-hosted infrastructure</span></div>
           <div class="stat"><span class="stat-num">&lt;180<small>ms</small></span><span class="stat-label">WebRTC field latency</span></div>
           <div class="stat"><span class="stat-num">0</span><span class="stat-label">Cloud dependencies in the field</span></div>
@@ -392,9 +549,9 @@
           </div>
           <div class="cap-card reveal">
             <span class="cap-icon">&#9634;</span>
-            <h3>Audio &amp; creative software</h3>
-            <p>Real-time audio applications for the browser and the desktop.</p>
-            <ul><li>Web Audio sequencing &amp; recording</li><li>VST plug-in hosting</li><li>FFT / DSP visualization</li></ul>
+            <h3>Creative &amp; interactive software</h3>
+            <p>Real-time audio, live show visuals, browser games and mobile apps.</p>
+            <ul><li>Web Audio sequencing &amp; recording</li><li>WebGL / Three.js real-time graphics</li><li>Flutter mobile apps</li></ul>
           </div>
           <div class="cap-card reveal">
             <span class="cap-icon">&#9638;</span>
@@ -418,7 +575,7 @@
         <div class="contact-info reveal">
           <span class="eyebrow">Contact</span>
           <h2>Let's build something.</h2>
-          <p>Procurement and RFQs, government capability statements, custom integration, or Forge early access. Our engineering team reads every inquiry.</p>
+          <p>Procurement and RFQs, government capability statements, custom integration, Forge early access, Arcflare for your show, or the TrailMetrics beta. Our engineering team reads every inquiry.</p>
           <div class="contact-details">
             <div><span class="contact-label">Email</span><a href="mailto:aistechhq@gmail.com">aistechhq@gmail.com</a></div>
             <div><span class="contact-label">Location</span><span>Morganton, North Carolina, USA</span></div>
@@ -443,6 +600,8 @@
                 <option value="Custom AV/VTC Integration">Custom AV / VTC commissioning</option>
                 <option value="IRIS / AI Systems">IRIS / AI assistant systems</option>
                 <option value="Forge Early Access">Forge early access</option>
+                <option value="Arcflare Live Visuals">Arcflare for a live show</option>
+                <option value="TrailMetrics Beta">TrailMetrics beta</option>
                 <option value="Government Capability Statement">Government capability statement</option>
                 <option value="General Systems Engineering">General consultation</option>
               </select>
