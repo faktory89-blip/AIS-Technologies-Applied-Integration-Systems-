@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=35.0">
+  <link rel="stylesheet" href="styles.css?v=36.0">
 </head>
 <body>
 
@@ -174,39 +174,42 @@
               <div class="project-meta">
                 <span class="project-index">02</span>
                 <span class="chip chip-iris">AI Systems</span>
-                <span class="chip chip-status"><span class="status-dot dot-violet"></span>In active development</span>
+                <span class="chip chip-status"><span class="status-dot dot-violet"></span>v1 · in daily use</span>
               </div>
               <h3 class="project-title">IRIS <span class="muted">Intelligent Research &amp; Information System</span></h3>
               <p class="project-lead">
-                A personal voice assistant in the style of JARVIS, running on its own servers. Say <em>"Hey Iris"</em> and it handles email, calendar, reminders, and project work, and it remembers context across conversations so it gets to know the person it works for.
+                A personal voice assistant in the style of JARVIS, running on its own servers. Say <em>"Hey Iris"</em> and it answers in a natural voice, handles your email, calendar and reminders, and remembers your projects so you always pick up where you left off.
               </p>
 
               <ul class="feature-list">
-                <li><strong>Voice first.</strong> Wake word, natural speech-to-text, and a lifelike synthesized voice.</li>
-                <li><strong>Morning brief.</strong> Weather, the day's calendar, project status, and system health in one greeting.</li>
-                <li><strong>Long-term memory.</strong> Keeps per-project notes so work picks up where it left off.</li>
-                <li><strong>Hands-on engineering help.</strong> Pulls up schematics, PCB references, and chord charts on screen.</li>
-                <li><strong>Runs anywhere.</strong> Containerized on a private mesh network, with a pocket backup node on a dedicated phone.</li>
+                <li><strong>The Iris.</strong> IRIS's face is a living eye. It listens, thinks and speaks, and the light around it shows how it feels: gold when happy, sparkles when excited, red for an emergency.</li>
+                <li><strong>Real conversation.</strong> Hands-free, short natural replies, and it knows your voice, so private things stay private.</li>
+                <li><strong>Your day in one greeting.</strong> Weather, calendar, headlines and system health in a morning brief.</li>
+                <li><strong>Gets things done.</strong> Email, calendar, texts, timers and reminders, and music control, all by voice.</li>
+                <li><strong>Shows its work.</strong> Pictures, chord charts and schematics on screen, plus a hologram display mode.</li>
+                <li><strong>Always on.</strong> Keeps working offline, with backups that take over automatically, down to a pocket phone.</li>
               </ul>
 
               <div class="tag-row">
-                <span>Docker</span><span>LLM + local fallback</span><span>Speech AI</span><span>Gmail / Calendar</span><span>Private mesh</span>
+                <span>Claude + local fallback</span><span>Natural voice AI</span><span>Docker</span><span>Gmail / Calendar</span><span>Private mesh</span>
               </div>
             </div>
 
             <div class="split-visual">
-              <div class="iris-stage" aria-hidden="true">
-                <div class="iris-orb">
-                  <div class="iris-ring r1"></div>
-                  <div class="iris-ring r2"></div>
-                  <div class="iris-ring r3"></div>
-                  <div class="iris-core"></div>
+              <div class="iris-stage iris-eye-stage">
+                <canvas id="irisEye" class="iris-eye-canvas" aria-label="Animated IRIS eye showing its moods" role="img"></canvas>
+                <div class="iris-caption" aria-live="off">
+                  <span id="irisWho" class="iris-who">IRIS</span>
+                  <p id="irisSays">&nbsp;</p>
                 </div>
-                <div class="iris-transcript">
-                  <p class="t-user">Hey Iris, what's on today?</p>
-                  <p class="t-iris">Morning. 42° and clear. You have two blocks on the calendar, and Forge has a build waiting for review. Want the details?</p>
+                <div class="iris-moods" role="group" aria-label="Try IRIS's moods">
+                  <button type="button" data-mood="neutral" class="active">Calm</button>
+                  <button type="button" data-mood="happy">Happy</button>
+                  <button type="button" data-mood="curious">Curious</button>
+                  <button type="button" data-mood="concerned">Concerned</button>
+                  <button type="button" data-mood="excited">Excited</button>
+                  <button type="button" data-mood="alert">Alert</button>
                 </div>
-                <div class="iris-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               </div>
             </div>
           </div>
@@ -553,5 +556,6 @@
   </footer>
 
   <script src="scripts.js?v=21.1"></script>
+  <script src="iris-eye.js?v=1.0" defer></script>
 </body>
 </html>

@@ -605,3 +605,20 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
   .founder-card { position: static; }
   .value-grid, .about-project-list { grid-template-columns: 1fr; }
 }
+
+/* ---------- IRIS: The Iris eye ---------- */
+.iris-eye-stage { padding: 1.25rem 1.25rem 1.4rem; gap: 1rem; background: radial-gradient(circle at 50% 38%, rgba(140,148,255,.08), transparent 60%), #05060a; }
+.iris-eye-canvas { display: block; width: 100%; aspect-ratio: 1 / 0.9; }
+.iris-caption { min-height: 4.6rem; text-align: center; padding: 0 .5rem; }
+.iris-who { display: block; font: 700 .68rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: .3rem; }
+.iris-caption p { margin: 0; font-size: 1.02rem; color: var(--text); line-height: 1.45; }
+.iris-moods { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.iris-moods button {
+  font: 600 .74rem var(--font-body, inherit); padding: .4rem .75rem; border-radius: 999px; cursor: pointer;
+  color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--border); transition: color .2s, border-color .2s, background .2s;
+}
+.iris-moods button:hover { color: var(--text); border-color: var(--border-strong); }
+.iris-moods button.active { color: #fff; border-color: rgba(167,139,250,.7); background: rgba(167,139,250,.16); }
+.iris-moods button[data-mood="alert"].active { border-color: rgba(255,52,64,.8); background: rgba(255,52,64,.16); }
+.iris-moods button[data-mood="happy"].active { border-color: rgba(255,178,72,.8); background: rgba(255,178,72,.14); }
+.iris-moods button[data-mood="excited"].active { border-color: rgba(255,120,220,.8); background: rgba(255,120,220,.14); }
