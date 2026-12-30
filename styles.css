@@ -622,3 +622,15 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .iris-moods button[data-mood="alert"].active { border-color: rgba(255,52,64,.8); background: rgba(255,52,64,.16); }
 .iris-moods button[data-mood="happy"].active { border-color: rgba(255,178,72,.8); background: rgba(255,178,72,.14); }
 .iris-moods button[data-mood="excited"].active { border-color: rgba(255,120,220,.8); background: rgba(255,120,220,.14); }
+
+/* Five project cards: 3 on top, 2 centered below */
+@media (min-width: 761px) {
+  .hero-projects { grid-template-columns: repeat(6, 1fr); }
+  .hero-projects > * { grid-column: span 2; }
+  .hero-projects > :nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (min-width: 961px) {
+  .about-project-list { grid-template-columns: repeat(6, 1fr); }
+  .about-project-list > * { grid-column: span 2; }
+  .about-project-list > :nth-child(4) { grid-column: 2 / span 2; }
+}
