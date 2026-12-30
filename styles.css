@@ -623,14 +623,9 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .iris-moods button[data-mood="happy"].active { border-color: rgba(255,178,72,.8); background: rgba(255,178,72,.14); }
 .iris-moods button[data-mood="excited"].active { border-color: rgba(255,120,220,.8); background: rgba(255,120,220,.14); }
 
-/* Five project cards: 3 on top, 2 centered below */
-@media (min-width: 761px) {
-  .hero-projects { grid-template-columns: repeat(6, 1fr); }
-  .hero-projects > * { grid-column: span 2; }
-  .hero-projects > :nth-child(4) { grid-column: 2 / span 2; }
-}
-@media (min-width: 961px) {
-  .about-project-list { grid-template-columns: repeat(6, 1fr); }
-  .about-project-list > * { grid-column: span 2; }
-  .about-project-list > :nth-child(4) { grid-column: 2 / span 2; }
-}
+/* Skywatch */
+.hp-skywatch, .project-skywatch { --accent: #fb8a5c; }
+.chip-skywatch { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.dot-skywatch { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.btn-skywatch { background: var(--accent); color: #2a0f04; }
+.btn-skywatch:hover { box-shadow: 0 10px 40px -10px var(--accent); }
